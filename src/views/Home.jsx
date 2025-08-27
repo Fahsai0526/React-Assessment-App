@@ -5,7 +5,7 @@ import axios from "axios";
 
 // const API_GET = "https://jsd5-mock-backend.onrender.com/members";
 
-const API = "https://67eca027aa794fb3222e43e2.mockapi.io/members";
+const API = "http://localhost:3001/members";
 
 export default function Home() {
   const [view, setView] = useState(null);
@@ -14,7 +14,7 @@ export default function Home() {
   const fetchUsers = async () => {
     try {
       const res = await axios.get(API);
-      setUsers(res.data);
+      setUsers(res.data.member);
     } catch {
       alert("Failed to fetch users");
     }
